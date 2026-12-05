@@ -255,7 +255,6 @@ export const site: Site = {
       { file: 'pc-chat', platform: 'pc', animated: false, caption: { ru: 'Чат игроков и подпись над другим игроком со здоровьем и оружием', en: 'The players’ chat and the name tag over another player with their health and weapon' } },
       { file: 'pc-menu', platform: 'pc', animated: false, caption: { ru: 'Окно SA:COOP: вкладка «Создать игру», выбрано 4 игрока', en: 'The SA:COOP window in Russian: the Host a game tab with 4 players chosen' } },
       { file: 'pc-players', platform: 'pc', animated: false, caption: { ru: 'Окно F2: хост и три напарника с номерами, деньгами и кнопками', en: 'The F2 window in Russian: the host and three partners with their numbers, money and buttons' } },
-      { file: 'and-languages', platform: 'android', animated: false, caption: { ru: 'Окно SA:COOP на телефоне с RU и EN вверху, поверх игры на Грув-стрит', en: 'The SA:COOP window on the phone with RU and EN at the top, over the game on Grove Street' } },
       { file: 'and-menu', platform: 'android', animated: false, caption: { ru: 'Главное меню игры на телефоне с плиткой SA:COOP', en: 'The game’s main menu on the phone with the SA:COOP tile' } },
       { file: 'and-players', platform: 'android', animated: false, caption: { ru: 'Окно SA:COOP на телефоне: три игрока с деньгами и пингом и кнопки оружия, денег, /tp и /tphere', en: 'The SA:COOP window on the phone: three players with their money and ping and the buttons for weapons, money, /tp and /tphere' } },
     ],

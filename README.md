@@ -58,7 +58,7 @@ voice, phones and PCs. Each card ends with a figure or a short fact, like the st
 
 ### Gallery
 
-Thirty-six short clips and pictures from PC and Android games: missions, cutscenes with the partner, races,
+Thirty-five short clips and pictures from PC and Android games: missions, cutscenes with the partner, races,
 contests, skins, animations, phones and PCs in the same game. "Show" switches between all of them, PC only and
 Android only. Twelve are shown at a time, "Show more" adds the next ones. A clip plays only while it is on the
 screen. A click opens it large, the arrows go to the previous and the next one, Esc closes it. A YouTube video
