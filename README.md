@@ -72,13 +72,15 @@ about the mod goes first once its link is filled in.
 ### Installation and Questions
 
 Installation gives the steps for PC and for a phone. The left and right arrows switch the platform, and the
-visitor's own one is open first. Questions holds twelve common questions: which game version you need, whether you
-need Hamachi, how many people can play, what happens to your progress, what to do when a friend cannot connect,
-how to check that the archive is genuine, and others. A question opens with Enter or a click.
+visitor's own one is open first. Questions is split the same way: fifteen for PC (which game version you need,
+whether you need Hamachi, what to do when a friend cannot connect or the host's world does not load, why the friend
+cannot be heard) and seventeen for a phone (which phone you need, what to do when unpacking stops or the APK does not
+install, playing without internet over a hotspot, why the game drops you, cheats, SkyGFX, which logs to send). A
+question opens with Enter or a click.
 
 <p>
   <img src="docs/images/en/install.webp" width="49%" alt="Installation screen">
-  <img src="docs/images/en/faq.webp" width="49%" alt="Questions screen with one answer open">
+  <img src="docs/images/en/faq.webp" width="49%" alt="Questions screen: the PC questions with one answer open">
 </p>
 
 ### Community and Updates

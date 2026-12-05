@@ -87,7 +87,7 @@ export type Site = {
     items: Download[];
   };
   install: Screen & { platform: Text; tabs: Record<PlatformId, Steps> };
-  faq: Screen & { items: Faq[] };
+  faq: Screen & { platform: Text; names: Record<PlatformId, Text>; items: Record<PlatformId, Faq[]> };
   community: Screen & { items: Link[] };
   changelog: Screen & {
     shown: number;

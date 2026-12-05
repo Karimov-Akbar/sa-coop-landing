@@ -419,92 +419,238 @@ export const site: Site = {
   faq: {
     title: { ru: 'Вопросы', en: 'Questions' },
     art: 'assets/img/bg/back4.webp',
-    items: [
-      {
-        q: { ru: 'Какая версия игры нужна?', en: 'Which version of the game do I need?' },
-        a: {
-          ru: 'На ПК нужна GTA San Andreas 1.0 US. Игру из Steam или Rockstar Games Launcher сначала откатывают до 1.0 US, например программой GTA SA Downgrader. На телефоне нужен 64-битный Android 9 или новее, а в APK мода уже GTA San Andreas для Android 2.11.311.',
-          en: 'On PC you need GTA San Andreas 1.0 US. A copy from Steam or the Rockstar Games Launcher is downgraded to 1.0 US first, for example with GTA SA Downgrader. On a phone you need 64-bit Android 9 or newer, and the mod’s APK already holds GTA San Andreas for Android 2.11.311.',
+    platform: { ru: 'Платформа', en: 'Platform' },
+    names: { pc: { ru: 'ПК', en: 'PC' }, android: { ru: 'Телефон', en: 'Phone' } },
+    items: {
+      pc: [
+        {
+          q: { ru: 'Какая версия игры нужна?', en: 'Which version of the game do I need?' },
+          a: {
+            ru: 'GTA San Andreas 1.0 US, чистая или сборка с модами. Игру из Steam или Rockstar Games Launcher сначала откатывают до 1.0 US, например программой GTA SA Downgrader.',
+            en: 'GTA San Andreas 1.0 US, clean or a modded build. A copy from Steam or the Rockstar Games Launcher is downgraded to 1.0 US first, for example with GTA SA Downgrader.',
+          },
         },
-      },
-      {
-        q: { ru: 'Нужны ли Hamachi или Radmin?', en: 'Do I need Hamachi or Radmin?' },
-        a: {
-          ru: 'Нет. Сервер сам открывает порт через UPnP или пробивает NAT. Если у провайдеров не проходит ни то, ни другое, хост включает ретранслятор строкой `turn` в `coop\\server.ini`.',
-          en: 'No. The server opens its port through UPnP or punches through NAT. If neither works with your internet providers, the host turns on a relay with the `turn` line in `coop\\server.ini`.',
+        {
+          q: { ru: 'Нужны ли Hamachi или Radmin?', en: 'Do I need Hamachi or Radmin?' },
+          a: {
+            ru: 'Нет. Сервер сам открывает порт через UPnP или пробивает NAT. Если у провайдеров не проходит ни то, ни другое, хост включает ретранслятор metered.ca строкой `turn` в `coop\\server.ini`. Как её получить, написано в `Инструкция.txt` в архиве.',
+            en: 'No. The server opens its port through UPnP or punches through NAT. If neither works with your internet providers, the host turns on a metered.ca relay with the `turn` line in `coop\\server.ini`. The Russian guide `Инструкция.txt` in the archive shows how to get that line.',
+          },
         },
-      },
-      {
-        q: { ru: 'Сколько человек может играть?', en: 'How many people can play?' },
-        a: {
-          ru: 'Двое, трое или четверо. Хост выбирает число в окне F9 рядом с паролем, перед тем как создать игру.',
-          en: 'Two, three or four. The host picks the number in the F9 window beside the password before creating the game.',
+        {
+          q: { ru: 'Сколько человек может играть?', en: 'How many people can play?' },
+          a: {
+            ru: 'Двое, трое или четверо. Хост выбирает число в окне F9 рядом с паролем, перед тем как создать игру.',
+            en: 'Two, three or four. The host picks the number in the F9 window beside the password before creating the game.',
+          },
         },
-      },
-      {
-        q: { ru: 'Могут ли играть вместе телефон и компьютер?', en: 'Can a phone and a computer play together?' },
-        a: {
-          ru: 'Да. Телефон подключается к хосту на ПК по тому же коду приглашения, а ПК так же подключается к хосту на телефоне. Сохранения двух версий игры друг в друге не загружаются, поэтому напарник получает сюжет хоста значениями его сохранения.',
-          en: 'Yes. A phone joins a PC host with the same invite code, and a PC joins a phone host the same way. Saves of the two versions do not load in each other, so the partner gets the host’s story as values of the host’s save.',
+        {
+          q: { ru: 'Могут ли играть вместе телефон и компьютер?', en: 'Can a phone and a computer play together?' },
+          a: {
+            ru: 'Да. Телефон подключается к хосту на ПК по тому же коду приглашения, а ПК так же подключается к хосту на телефоне. Сохранения двух версий игры друг в друге не загружаются, поэтому напарник получает сюжет хоста значениями его сохранения.',
+            en: 'Yes. A phone joins a PC host with the same invite code, and a PC joins a phone host the same way. Saves of the two versions do not load in each other, so the partner gets the host’s story as values of the host’s save.',
+          },
         },
-      },
-      {
-        q: { ru: 'Что будет с моим прогрессом?', en: 'What happens to my progress?' },
-        a: {
-          ru: 'Деньги, навыки, оружие и внешность у каждого свои. Профиль напарника хранится у хоста под его ником, и когда хост сохраняет игру, прогресс напарника сохраняется тоже. С другим ником деньги и навыки начнутся заново.',
-          en: 'Money, skills, weapons and look are each player’s own. The host keeps the partner’s profile under the partner’s nickname, and when the host saves, the partner’s progress is saved too. With a different nickname, money and skills start over.',
+        {
+          q: { ru: 'Что будет с моим прогрессом?', en: 'What happens to my progress?' },
+          a: {
+            ru: 'Деньги, навыки, оружие и внешность у каждого свои. Профиль напарника хранится у хоста под его ником, и когда хост сохраняет игру, прогресс напарника сохраняется тоже. С другим ником деньги и навыки начнутся заново.',
+            en: 'Money, skills, weapons and look are each player’s own. The host keeps the partner’s profile under the partner’s nickname, and when the host saves, the partner’s progress is saved too. With a different nickname, money and skills start over.',
+          },
         },
-      },
-      {
-        q: { ru: 'Друг видит «Сервер не отвечает». Что делать?', en: 'My friend sees “The server does not answer”. What now?' },
-        a: {
-          ru: 'Когда хост создаёт игру, мод проверяет брандмауэр Windows. Если Windows спросит разрешение на изменения, ответьте «Да». Если антивирус удалил или заблокировал `coop.asi` или `coop-server.exe`, добавьте папку игры в исключения и распакуйте архив заново.',
-          en: 'When the host creates a game, the mod checks Windows Firewall. If Windows asks to allow changes, answer Yes. If an antivirus removed or blocked `coop.asi` or `coop-server.exe`, add the game folder to its exclusions and unpack the archive again.',
+        {
+          q: { ru: 'Друг видит «Сервер не отвечает». Что делать?', en: 'My friend sees “The server does not answer”. What now?' },
+          a: {
+            ru: 'Когда хост создаёт игру, мод проверяет брандмауэр Windows. Если Windows спросит разрешение на изменения, ответьте «Да». Если антивирус удалил или заблокировал `coop.asi` или `coop-server.exe`, добавьте папку игры в исключения и распакуйте архив заново.',
+            en: 'When the host creates a game, the mod checks Windows Firewall. If Windows asks to allow changes, answer Yes. If an antivirus removed or blocked `coop.asi` or `coop-server.exe`, add the game folder to its exclusions and unpack the archive again.',
+          },
         },
-      },
-      {
-        q: { ru: 'Работает ли мод с другими модами?', en: 'Does it work with other mods?' },
-        a: {
-          ru: 'Да: CLEO, SilentPatch, лимит-аджастер fastman92, моды через modloader и мод вида от первого лица работают. Сам SA:COOP кладите в папку игры, а не в modloader. Моды, которые меняют сюжет или сохранения, нужны всем игрокам.',
-          en: 'Yes: CLEO, SilentPatch, fastman92’s limit adjuster, modloader mods and the first-person mod work. Put SA:COOP itself into the game folder, not into modloader. Mods that change the story or the saves are needed by every player.',
+        {
+          q: { ru: 'Окно SA:COOP не появляется, и F9 не работает. Что делать?', en: 'The SA:COOP window does not show up and F9 does nothing. What now?' },
+          a: {
+            ru: 'Скорее всего, не запущен `install.bat` или файлы лежат не рядом с `gta_sa.exe`. Распакуйте архив в папку игры заново и запустите `install.bat`.',
+            en: 'Most likely `install.bat` was not run, or the files are not next to `gta_sa.exe`. Unpack the archive into the game folder again and run `install.bat`.',
+          },
         },
-      },
-      {
-        q: { ru: 'Можно ли начать сюжет с самого начала?', en: 'Can we start the story from the very beginning?' },
-        a: {
-          ru: 'Да. Последний пункт в списке сохранений называется «Новая игра». Пролог хост проходит один, а друг появляется рядом, когда CJ сядет на велосипед.',
-          en: 'Yes. The last item in the save list is New game. The host plays the prologue alone, and the friend appears next to CJ when he gets on the bike.',
+        {
+          q: { ru: 'Мир хоста не загружается у друга. Почему?', en: 'The host’s world does not load for my friend. Why?' },
+          a: {
+            ru: 'У вас разные версии игры или модов. Если чат пишет про `main.scm`, у вас отличается файл сюжета `data\\script\\main.scm`. Возьмите папку игры у хоста.',
+            en: 'Your versions of the game or the mods differ. If the chat mentions `main.scm`, your story file `data\\script\\main.scm` is not the same. Take the game folder from the host.',
+          },
         },
-      },
-      {
-        q: { ru: 'Нужно ли обновляться всем?', en: 'Does everyone need to update?' },
-        a: {
-          ru: 'Да. Разные версии мода друг к другу не подключаются. На ПК новый архив распаковывается поверх старых файлов, а на телефоне новый APK ставится поверх старого.',
-          en: 'Yes. Different versions of the mod do not connect to each other. On PC the new archive is unpacked over the old files, and on a phone the new APK installs over the old one.',
+        {
+          q: { ru: 'Друга не слышно. Что делать?', en: 'I cannot hear my friend. What now?' },
+          a: {
+            ru: 'Говорить нужно с зажатой клавишей `B`. Пока она зажата, слева на экране горит «Микрофон». Клавишу и режим голосовой связи меняет кнопка «Клавиши» в окне F9. Если микрофон не открылся или передаёт тишину, игра напишет об этом в чат. Тогда в Windows откройте Параметры > Конфиденциальность > Микрофон, разрешите доступ классическим приложениям и выберите нужный микрофон устройством записи по умолчанию.',
+            en: 'Hold `B` while you talk. While it is held, Mic shows on the left of the screen. The Keys button in the F9 window changes the key and the voice chat mode. If the microphone did not open or sends silence, the game says so in the chat. Then open Settings > Privacy > Microphone in Windows, let desktop apps use it and set the right microphone as the default recording device.',
+          },
         },
-      },
-      {
-        q: { ru: 'Как переключить язык мода?', en: 'How do I switch the mod’s language?' },
-        a: {
-          ru: 'Вверху окна SA:COOP, там, где RU и EN. Каждый выбирает язык себе сам: у хоста может быть русский, а у напарника английский.',
-          en: 'At the top of the SA:COOP window, where RU and EN are. Each player picks their own: the host can play in Russian while the partner plays in English.',
+        {
+          q: { ru: 'Работает ли мод с другими модами?', en: 'Does it work with other mods?' },
+          a: {
+            ru: 'Да: CLEO, SilentPatch, лимит-аджастер fastman92, моды через modloader и мод вида от первого лица работают. Сам SA:COOP кладите в папку игры, а не в modloader. Моды, которые меняют сюжет или сохранения, нужны всем игрокам. Если игру запускает SA-MP, мод выключается сам.',
+            en: 'Yes: CLEO, SilentPatch, fastman92’s limit adjuster, modloader mods and the first-person mod work. Put SA:COOP itself into the game folder, not into modloader. Mods that change the story or the saves are needed by every player. If SA-MP starts the game, the mod turns itself off.',
+          },
         },
-      },
-      {
-        q: { ru: 'Как проверить, что архив настоящий?', en: 'How do I check that the archive is genuine?' },
-        a: {
-          ru: 'Скачивайте мод только с этого сайта или со страницы релизов на GitHub. На экране «Начать игру» указан SHA-256 файла. На ПК его покажет команда `certutil -hashfile SA-COOP.zip SHA256`. На телефоне подойдёт любое приложение, которое считает хеши. Если строки не совпадают, файл подменён.',
-          en: 'Download the mod only from this site or from the releases page on GitHub. The Start game screen shows the file’s SHA-256. On PC the command `certutil -hashfile SA-COOP.zip SHA256` prints it. On a phone any app that computes hashes will do. If the two do not match, the file has been replaced.',
+        {
+          q: { ru: 'Можно ли начать сюжет с самого начала?', en: 'Can we start the story from the very beginning?' },
+          a: {
+            ru: 'Да. Последний пункт в списке сохранений называется «Новая игра». Пролог хост проходит один, а друг появляется рядом, когда CJ сядет на велосипед.',
+            en: 'Yes. The last item in the save list is New game. The host plays the prologue alone, and the friend appears next to CJ when he gets on the bike.',
+          },
         },
-      },
-      {
-        q: { ru: 'Куда писать об ошибках?', en: 'Where do I report bugs?' },
-        a: {
-          ru: 'В Issues на GitHub или в группу в Telegram. Приложите `coop\\coop.log` того, у кого случилась ошибка. Если игра вылетела, нужен ещё `coop\\crash.log`, а если не получается подключиться, то `coop\\server-data\\server.log` хоста.',
-          en: 'In GitHub Issues or the Telegram group. Attach `coop\\coop.log` of the player who had the problem. If the game crashed, also attach `coop\\crash.log`, and if you cannot connect, the host’s `coop\\server-data\\server.log`.',
+        {
+          q: { ru: 'Нужно ли обновляться всем?', en: 'Does everyone need to update?' },
+          a: {
+            ru: 'Да. Разные версии мода друг к другу не подключаются, и у телефонов должна быть та же версия. Новый архив распаковывается поверх старых файлов, а `install.bat` второй раз запускать не нужно.',
+            en: 'Yes. Different versions of the mod do not connect to each other, and phones need the same version too. The new archive is unpacked over the old files, and you don’t need to run `install.bat` again.',
+          },
         },
-      },
-    ],
+        {
+          q: { ru: 'Как переключить язык мода?', en: 'How do I switch the mod’s language?' },
+          a: {
+            ru: 'Вверху окна SA:COOP, там, где RU и EN. Каждый выбирает язык себе сам: у хоста может быть русский, а у напарника английский.',
+            en: 'At the top of the SA:COOP window, where RU and EN are. Each player picks their own: the host can play in Russian while the partner plays in English.',
+          },
+        },
+        {
+          q: { ru: 'Как проверить, что архив настоящий?', en: 'How do I check that the archive is genuine?' },
+          a: {
+            ru: 'Скачивайте мод только с этого сайта или со страницы релизов на GitHub. На экране «Начать игру» указан SHA-256 файла, а у скачанного архива его покажет команда `certutil -hashfile SA-COOP.zip SHA256`. Если строки не совпадают, файл подменён.',
+            en: 'Download the mod only from this site or from the releases page on GitHub. The Start game screen shows the file’s SHA-256, and the command `certutil -hashfile SA-COOP.zip SHA256` prints it for the downloaded archive. If the two do not match, the file has been replaced.',
+          },
+        },
+        {
+          q: { ru: 'Куда писать об ошибках?', en: 'Where do I report bugs?' },
+          a: {
+            ru: 'В Issues версии для ПК на GitHub или в группу в Telegram. Приложите `coop\\coop.log` того, у кого случилась ошибка. Если игра вылетела, нужен ещё `coop\\crash.log`, а если после вылета её уже запускали, то и `coop\\coop.old.log`. Если не получается подключиться, нужен `coop\\server-data\\server.log` хоста.',
+            en: 'In the PC version’s GitHub Issues or the Telegram group. Attach `coop\\coop.log` of the player who had the problem. If the game crashed, also attach `coop\\crash.log`, and `coop\\coop.old.log` if the game was started again after the crash. If you cannot connect, attach the host’s `coop\\server-data\\server.log`.',
+          },
+        },
+      ],
+      android: [
+        {
+          q: { ru: 'Какой нужен телефон?', en: 'Which phone do I need?' },
+          a: {
+            ru: '64-битный (arm64-v8a) с Android 9 или новее. Версии для 32-битных телефонов нет. Игра уже внутри APK мода: это GTA San Andreas для Android 2.11.311, и мод работает только с ней.',
+            en: 'A 64-bit one (arm64-v8a) with Android 9 or newer. There is no version for 32-bit phones. The game is already inside the mod’s APK: it is GTA San Andreas for Android 2.11.311, and the mod works only with it.',
+          },
+        },
+        {
+          q: { ru: 'Распаковка архива остановилась с ошибкой. Что делать?', en: 'Unpacking the archive stops with an error. What now?' },
+          a: {
+            ru: 'Архив скачался не целиком. Скачайте его заново, лучше без VPN и ускорителей загрузки, и распакуйте файловым менеджером телефона или ZArchiver.',
+            en: 'The archive did not download whole. Download it again, best without a VPN or a download accelerator, and unpack it with the phone’s file manager or ZArchiver.',
+          },
+        },
+        {
+          q: { ru: 'APK не устанавливается. Почему?', en: 'The APK does not install. Why?' },
+          a: {
+            ru: 'Если игра уже стоит, APK поверх неё не встанет: он подписан другим ключом. Удаление игры стирает её папку, поэтому сначала скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. Потом удалите игру, установите APK и верните сохранения на место.',
+            en: 'If the game is already installed, the APK does not go over it: it is signed with another key. Removing the game removes its folder, so first copy your saves, the `GTASAsf*.b` files from `Android/data/com.rockstargames.gtasa/files`. Then remove the game, install the APK and put the saves back.',
+          },
+        },
+        {
+          q: { ru: 'Нужно ли обновляться всем?', en: 'Does everyone need to update?' },
+          a: {
+            ru: 'Да. Разные версии мода друг к другу не подключаются, в том числе телефон и ПК. Новый APK SA:COOP ставится поверх старого, и сохранения с настройками остаются.',
+            en: 'Yes. Different versions of the mod do not connect to each other, phones and PCs included. A newer SA:COOP APK installs over the old one, and the saves and settings stay.',
+          },
+        },
+        {
+          q: { ru: 'Сколько человек может играть?', en: 'How many people can play?' },
+          a: {
+            ru: 'Двое, трое или четверо. Хост выбирает число на вкладке «Создать игру» окна SA:COOP, перед тем как создать игру.',
+            en: 'Two, three or four. The host picks the number on the Host a game tab of the SA:COOP window before creating the game.',
+          },
+        },
+        {
+          q: { ru: 'Могут ли играть вместе телефон и компьютер?', en: 'Can a phone and a computer play together?' },
+          a: {
+            ru: 'Да. Телефон подключается к хосту на ПК по тому же коду приглашения, а ПК так же подключается к хосту на телефоне. Сохранения двух версий игры друг в друге не загружаются, поэтому напарник получает сюжет хоста значениями его сохранения.',
+            en: 'Yes. A phone joins a PC host with the same invite code, and a PC joins a phone host the same way. Saves of the two versions do not load in each other, so the partner gets the host’s story as values of the host’s save.',
+          },
+        },
+        {
+          q: { ru: 'Можно ли играть без интернета?', en: 'Can we play without internet?' },
+          a: {
+            ru: 'Да. Хост включает точку доступа в настройках телефона и создаёт игру. Остальные подключаются к его Wi-Fi, очищают поле адреса и нажимают «Найти игру рядом». Если телефон спросит, оставаться ли в сети без интернета, ответьте «Да».',
+            en: 'Yes. The host turns on the hotspot in the phone’s settings and creates the game. The others join its Wi-Fi, clear the address field and tap Find a game nearby. If the phone asks whether to stay on a network without internet, answer Yes.',
+          },
+        },
+        {
+          q: { ru: 'Друг не может подключиться по коду. Что делать?', en: 'My friend cannot join with the code. What now?' },
+          a: {
+            ru: 'Если хост и друг оба за «симметричным» NAT (так бывает в мобильном интернете), по коду без ретранслятора не подключиться. Хост на телефоне включает его строкой `turn` в разделе `[server]` файла `Android/data/com.rockstargames.gtasa/files/coop/coop.ini`, а хост на ПК строкой `turn` в `coop\\server.ini`. Если вы рядом, играйте через точку доступа.',
+            en: 'If both the host and the friend are behind a “symmetric” NAT (this happens on mobile internet), the code does not connect without a relay. A phone host turns it on with the `turn` line in the `[server]` section of `Android/data/com.rockstargames.gtasa/files/coop/coop.ini`, and a PC host with the `turn` line in `coop\\server.ini`. If you are close to each other, play over the hotspot.',
+          },
+        },
+        {
+          q: { ru: 'Почему меня отключает от игры?', en: 'Why does the game drop me?' },
+          a: {
+            ru: 'Android останавливает игру, если её свернуть или погасить экран, и через 15-20 секунд сервер отключает такого игрока. Если экран гаснет сам, увеличьте время до отключения экрана в настройках телефона.',
+            en: 'Android stops a game that is minimized or whose screen goes off, and the server drops such a player after 15-20 seconds. If the screen goes off by itself, make the screen timeout longer in the phone’s settings.',
+          },
+        },
+        {
+          q: { ru: 'Что будет с моим прогрессом?', en: 'What happens to my progress?' },
+          a: {
+            ru: 'Деньги, навыки, оружие и внешность у каждого свои. Профиль напарника хранится у хоста под его ником, и с другим ником деньги и навыки начнутся заново. Когда напарник подключается, его игра загружает последнее ручное сохранение (слоты 1-8), без него «Возобновить», а без него новую игру, и в неё приходит мир хоста.',
+            en: 'Money, skills, weapons and look are each player’s own. The host keeps the partner’s profile under the partner’s nickname, and with a different nickname money and skills start over. When a partner joins, the partner’s game loads its latest manual save (slots 1-8), or Resume without one, or a new game without that, and the host’s world comes into it.',
+          },
+        },
+        {
+          q: { ru: 'Где окно мода, чат и голосовой чат?', en: 'Where are the mod’s window, the chat and the voice chat?' },
+          a: {
+            ru: 'Окно SA:COOP открывает плитка SA:COOP в главном меню, а в игре кнопка SA:COOP вверху экрана. В окне игра, игроки, скины, анимации и чит-коды. Чат открывается касанием строк чата, а голосовой чат включает круглая кнопка с микрофоном. Чем дальше напарник, тем тише его слышно.',
+            en: 'The SA:COOP tile in the main menu opens the SA:COOP window, and in the game it is the SA:COOP button at the top. The window holds the game, the players, skins, animations and cheats. A tap on the chat lines opens the chat, and the round microphone button turns on the voice chat. The farther the partner, the quieter they sound.',
+          },
+        },
+        {
+          q: { ru: 'Как вводить чит-коды?', en: 'How do I enter cheats?' },
+          a: {
+            ru: 'Набор кодов с клавиатуры в этой версии игры не работает, поэтому в окне SA:COOP есть «Чит-коды»: каждый код включается касанием. Чит-коды на погоду, трафик и прохожих действуют у всех, а хост может запретить чит-коды напарникам.',
+            en: 'Typing codes does not work in this version of the game, so the SA:COOP window has Cheats: each code turns on with a tap. Cheats for weather, traffic and pedestrians work for everyone, and the host can forbid cheats for partners.',
+          },
+        },
+        {
+          q: { ru: 'Что такое SkyGFX и как его выключить?', en: 'What is SkyGFX and how do I turn it off?' },
+          a: {
+            ru: 'В APK лежит SkyGFX Mobile от RusJJ, сделанный для версии игры 2.10. Мод подгоняет под 2.11.311 его погоду, пост-эффекты, отражения, солнце и цвет воды, а шейдеры, цветовой фильтр, луна, фары и зеркало не работают. Кнопка «SkyGFX: вкл / выкл» внизу окна SA:COOP в главном меню включает и выключает его со следующего запуска. Если игра вылетела, пока SkyGFX запускался, следующий запуск идёт без него.',
+            en: 'The APK holds SkyGFX Mobile by RusJJ, made for version 2.10 of the game. The mod fits its weather, post effects, reflections, sun and water colour to 2.11.311, while its shaders, colour filter, moon, headlights and mirror do not work. The SkyGFX: on / off button at the bottom of the SA:COOP window in the main menu turns it on or off from the next start. If the game crashed while SkyGFX was starting, the next start goes without it.',
+          },
+        },
+        {
+          q: { ru: 'Работают ли другие моды?', en: 'Do other mods work?' },
+          a: {
+            ru: 'Моды AML для версий 2.00 и 2.10 ищут библиотеку той игры и в 2.11.311 не запускаются. Свои скины можно положить в `Android/data/com.rockstargames.gtasa/files/coop/skins` парой файлов .dff и .txd с одним именем. Другой игрок видит такой скин, если у него лежат те же файлы.',
+            en: 'AML mods for versions 2.00 and 2.10 look for that game’s library and do not start in 2.11.311. Your own skins go into `Android/data/com.rockstargames.gtasa/files/coop/skins` as a .dff and .txd pair with one name. Another player sees such a skin if the same files are on their phone.',
+          },
+        },
+        {
+          q: { ru: 'Как переключить язык мода?', en: 'How do I switch the mod’s language?' },
+          a: {
+            ru: 'Вверху окна SA:COOP, там, где RU и EN. Каждый выбирает язык себе сам: у хоста может быть русский, а у напарника английский.',
+            en: 'At the top of the SA:COOP window, where RU and EN are. Each player picks their own: the host can play in Russian while the partner plays in English.',
+          },
+        },
+        {
+          q: { ru: 'Как проверить, что архив настоящий?', en: 'How do I check that the archive is genuine?' },
+          a: {
+            ru: 'Скачивайте мод только с этого сайта или со страницы релизов на GitHub. На экране «Начать игру» указан SHA-256 файла, а у скачанного архива его посчитает любое приложение для хешей. Если строки не совпадают, файл подменён.',
+            en: 'Download the mod only from this site or from the releases page on GitHub. The Start game screen shows the file’s SHA-256, and any hash app on the phone computes it for the downloaded archive. If the two do not match, the file has been replaced.',
+          },
+        },
+        {
+          q: { ru: 'Куда писать об ошибках?', en: 'Where do I report bugs?' },
+          a: {
+            ru: 'В Issues версии для Android на GitHub или в группу в Telegram, где напишите, что играете на телефоне. Приложите логи из `Android/data/com.rockstargames.gtasa/files`: `coop/coop.log`, `coop/coop.old.log`, `coop/coop.old2.log` и `coop/coop.old3.log` (четыре последних запуска), `sacoop-loader.log` и `aml_crashlog.txt`, который появляется после вылета. После вылета запустите игру ещё раз и дойдите до главного меню: тогда в новом `coop.log` будет написано, где упала игра.',
+            en: 'In the Android version’s GitHub Issues or the Telegram group, where you say that you play on a phone. Attach the logs from `Android/data/com.rockstargames.gtasa/files`: `coop/coop.log`, `coop/coop.old.log`, `coop/coop.old2.log` and `coop/coop.old3.log` (the last four starts), `sacoop-loader.log` and `aml_crashlog.txt`, which shows up after a crash. After a crash, start the game again and get to the main menu: then the new `coop.log` says where the game crashed.',
+          },
+        },
+      ],
+    },
   },
 
   community: {
