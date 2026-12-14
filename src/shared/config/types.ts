@@ -110,13 +110,8 @@ export type Site = {
     lead: Text;
     open: Text;
     chrome: Text;
-    code: Text;
-    password: Text;
-    copy: Text;
-    copied: Text;
     pc: Text;
-    pcWithPassword: Text;
-    phone: Text;
+    old: Text;
     broken: Text;
   };
   settings: Screen & { sound: Text; volume: Text; language: Text; on: Text; off: Text; languages: Record<Lang, string> };

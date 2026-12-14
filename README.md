@@ -115,15 +115,17 @@ and Next when they do not fit.
 
 ### Invite link
 
-The host shares a game as a link from the F9 window on PC or from the SA:COOP window on a phone:
-`https://karimov-akbar.github.io/sa-coop-landing/join#c=XXXXX-XXXXX-XXXXX-XXXXX&p=<password>`. The page at `/join`
-shows the invite code, and the password if there is one, with Copy buttons and says where to paste them: the Join a
-game tab of the F9 window or of the SA-COOP.exe launcher. On Android it also has an Open in SA:COOP button that hands
-the code to the game through `intent://join?c=...&p=...#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`. The
-jump happens only on a tap: the built-in browsers of Telegram and Discord block it without one. The code is read
-leniently: spaces and dashes are dropped, letters made capital, O counts as 0, I and L as 1. A code that does not
-come to 20 characters of `0123456789ABCDEFGHJKMNPQRSTVWXYZ`, or a password longer than 32 characters, shows "The link
-is damaged". `scripts/invite-check.ts` checks the reading and the Android link on every `npm run check`.
+A phone host shares a game as a link from the SA:COOP window:
+`https://karimov-akbar.github.io/sa-coop-landing/join#g=<game>&k=<key>`. The link holds no code, address or
+password: `g` is the game's id in the lobby (16 hex characters) and `k` is the host's public key (64 hex
+characters). On Android the page at `/join` has an Open in SA:COOP button that hands both to the game through
+`intent://join?g=...&k=...#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`. The game sends the host a
+request, the host accepts it in the game, and the code reaches the friend encrypted, as in the open-games list. The
+jump happens only on a tap: the built-in browsers of Telegram and Discord block it without one. On other systems the
+page says that the link opens on an Android phone and that on a PC you join with the friend's code or through
+Steam. Letter case does not matter. Another length, another character, a missing, empty or extra field shows "The
+link is damaged", and an old link with `c=` shows "This link is out of date". `scripts/invite-check.ts` checks the
+reading and the Android link on every `npm run check`.
 
 ## How it behaves
 
@@ -196,9 +198,9 @@ language, the sound switch and the volume, and checks them when it reads them ba
   server (`npm run dev`) works without the policy, because Vite needs inline scripts and styles there. A new outside
   address (an analytics script, a font from a CDN, another video site) has to be added to the policy, or the
   browser blocks it and writes "Refused to load" in the console.
-- **The invite link.** The code and the password ride only after `#`, and a browser never sends that part to the
-  server. The page sends them nowhere, keeps them nowhere and makes no requests of its own: the latest release is
-  asked for by the main menu, not by this page.
+- **The invite link.** It holds no code, address or password, only the game's id and the host's public key. They
+  ride only after `#`, and a browser never sends that part to the server. The page sends them nowhere, keeps them
+  nowhere and makes no requests of its own: the latest release is asked for by the main menu, not by this page.
 - **Download links.** A link from the GitHub API is used only if it leads to
   `github.com/<owner>/<repository>/releases/download/` of the repository in `releases`. Otherwise the site keeps
   the values from `site.ts`. The SHA-256 on the Start game screen is the `digest` GitHub computed for that file,

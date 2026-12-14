@@ -823,22 +823,11 @@ export const site: Site = {
     lead: { ru: 'Друг зовёт вас в свою игру SA:COOP.', en: 'A friend invites you to their SA:COOP game.' },
     open: { ru: 'Открыть в SA:COOP', en: 'Open in SA:COOP' },
     chrome: { ru: 'Если ничего не открылось, откройте эту ссылку в Chrome.', en: 'If nothing opens, open this link in Chrome.' },
-    code: { ru: 'Код приглашения', en: 'Invite code' },
-    password: { ru: 'Пароль', en: 'Password' },
-    copy: { ru: 'Копировать', en: 'Copy' },
-    copied: { ru: 'Скопировано', en: 'Copied' },
     pc: {
-      ru: 'Вставьте код на вкладке «Подключиться» в окне F9 в игре или в лаунчере SA-COOP.exe.',
-      en: 'Paste the code on the Join a game tab of the F9 window in the game or of the SA-COOP.exe launcher.',
+      ru: 'Ссылка открывается на телефоне Android с SA:COOP. На компьютере к другу подключаются по его коду или через Steam.',
+      en: 'This link opens on an Android phone with SA:COOP. On a PC you join your friend with their code or through Steam.',
     },
-    pcWithPassword: {
-      ru: 'Вставьте код и пароль на вкладке «Подключиться» в окне F9 в игре или в лаунчере SA-COOP.exe.',
-      en: 'Paste the code and the password on the Join a game tab of the F9 window in the game or of the SA-COOP.exe launcher.',
-    },
-    phone: {
-      ru: 'Код можно вставить и самому: окно SA:COOP, вкладка «Подключиться».',
-      en: 'You can also paste the code yourself: the SA:COOP window, the Join a game tab.',
-    },
+    old: { ru: 'Ссылка устарела. Попросите у друга новую.', en: 'This link is out of date. Ask your friend for a new one.' },
     broken: { ru: 'Ссылка повреждена. Попросите друга прислать её ещё раз.', en: 'The link is damaged. Ask your friend to send it again.' },
   },
 

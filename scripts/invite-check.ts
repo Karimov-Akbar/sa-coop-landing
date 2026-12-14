@@ -1,39 +1,44 @@
 import { intentUrl, parseInvite } from '../src/pages/join/lib/invite.ts';
 
-const CODE = 'ABCDE-FGH12-34567-89XYZ';
-const cases: [string, string | null, string?][] = [
-  [`#c=${CODE}`, CODE, ''],
-  [`#c=abcde-fghi2-345o7-89xyz`, 'ABCDE-FGH12-34507-89XYZ', ''],
-  [`#c=ABCDEFGHL234567%2089XYZ`, CODE, ''],
-  [`#c=${CODE}&p=p%40ss%2B%20%D0%BA`, CODE, 'p@ss+ к'],
-  [`#p=x&c=${CODE}`, CODE, 'x'],
+const G = '0123456789abcdef';
+const K = 'fedcba9876543210'.repeat(4);
+const ok = { game: G, key: K };
+const cases: [string, ReturnType<typeof parseInvite>][] = [
+  [`#g=${G}&k=${K}`, ok],
+  [`#k=${K}&g=${G}`, ok],
+  [`#g=${G.toUpperCase()}&k=${K.toUpperCase()}`, ok],
   ['', null],
-  ['#p=secret', null],
-  ['#c=ABCDE-FGH12-34567-89XY', null],
-  ['#c=ABCDE-FGH12-34567-89XYU', null],
-  [`#c=${CODE}&p=%E0%A4%A`, null],
-  [`#c=${CODE}&p=${'a'.repeat(33)}`, null],
-  [`#c=${CODE}&p=${'ж'.repeat(32)}`, CODE, 'ж'.repeat(32)],
+  ['#', null],
+  [`#g=${G}`, null],
+  [`#k=${K}`, null],
+  [`#g=${G.slice(1)}&k=${K}`, null],
+  [`#g=${G}0&k=${K}`, null],
+  [`#g=${G}&k=${K.slice(1)}`, null],
+  [`#g=${G.slice(1)}x&k=${K}`, null],
+  [`#g=${G}&k=${K.slice(2)}%20`, null],
+  [`#g=&k=${K}`, null],
+  [`#g=${G}&k=${K}&`, null],
+  [`#g=${G}&&k=${K}`, null],
+  [`#g=${G}&k=${K}&x=1`, null],
+  [`#g=${G}&k=${K}&g=${G}`, null],
+  [`#g&k=${K}`, null],
+  ['#c=ABCDE-FGH12-34567-89XYZ', 'old'],
+  ['#c=ABCDE-FGH12-34567-89XYZ&p=secret', 'old'],
+  ['#p=secret&c=bad', 'old'],
 ];
 
 let failed = 0;
-for (const [hash, code, password] of cases) {
+for (const [hash, want] of cases) {
   const got = parseInvite(hash);
-  const ok = code === null ? got === null : got?.code === code && got.password === password;
-  if (!ok) {
+  if (JSON.stringify(got) !== JSON.stringify(want)) {
     failed++;
     console.error(`invite-check: ${hash} -> ${JSON.stringify(got)}`);
   }
 }
-const intent = intentUrl({ code: CODE, password: 'p@ss+ к' });
-const want = `intent://join?c=${CODE}&p=p%40ss%2B%20%D0%BA#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`;
-if (intent !== want) {
+const intent = intentUrl(ok);
+if (intent !== `intent://join?g=${G}&k=${K}#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`) {
   failed++;
   console.error(`invite-check: intent ${intent}`);
 }
-if (intentUrl({ code: CODE, password: '' }).includes('&p=')) {
-  failed++;
-  console.error('invite-check: an empty password still went into the intent');
-}
 if (failed) process.exit(1);
-console.log(`invite-check: ${cases.length + 2} cases pass`);
+console.log(`invite-check: ${cases.length + 1} cases pass`);
