@@ -113,6 +113,18 @@ and Next when they do not fit.
 
 ![The site on a phone: main menu, Start game, Stats, Gallery](docs/images/en/phone.webp)
 
+### Invite link
+
+The host shares a game as a link from the F9 window on PC or from the SA:COOP window on a phone:
+`https://karimov-akbar.github.io/sa-coop-landing/join#c=XXXXX-XXXXX-XXXXX-XXXXX&p=<password>`. The page at `/join`
+shows the invite code, and the password if there is one, with Copy buttons and says where to paste them: the Join a
+game tab of the F9 window or of the SA-COOP.exe launcher. On Android it also has an Open in SA:COOP button that hands
+the code to the game through `intent://join?c=...&p=...#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`. The
+jump happens only on a tap: the built-in browsers of Telegram and Discord block it without one. The code is read
+leniently: spaces and dashes are dropped, letters made capital, O counts as 0, I and L as 1. A code that does not
+come to 20 characters of `0123456789ABCDEFGHJKMNPQRSTVWXYZ`, or a password longer than 32 characters, shows "The link
+is damaged". `scripts/invite-check.ts` checks the reading and the Android link on every `npm run check`.
+
 ## How it behaves
 
 - **Keys as in the game.** The up and down arrows pick an item, Enter opens it, Esc or Backspace goes back. In rows
@@ -155,7 +167,7 @@ React, Vite and TypeScript. The code has no comments: the explanations live in t
 ### Screen addresses
 
 Every screen has a path: `/briefing`, `/stats` and so on. Next to `index.html` the build puts a copy of the page for
-every screen (`briefing.html`, `stats.html` and the others). GitHub Pages serves that copy at the address without
+every screen (`briefing.html`, `stats.html` and the others) and `join.html` for the invite link. GitHub Pages serves that copy at the address without
 `.html`, so a direct link and a reload work. Other hosting needs the same rule, for nginx
 `try_files $uri $uri.html /index.html;`. For an address the site does not have, GitHub Pages serves `404.html`, which
 goes straight to the main menu.
@@ -184,6 +196,9 @@ language, the sound switch and the volume, and checks them when it reads them ba
   server (`npm run dev`) works without the policy, because Vite needs inline scripts and styles there. A new outside
   address (an analytics script, a font from a CDN, another video site) has to be added to the policy, or the
   browser blocks it and writes "Refused to load" in the console.
+- **The invite link.** The code and the password ride only after `#`, and a browser never sends that part to the
+  server. The page sends them nowhere, keeps them nowhere and makes no requests of its own: the latest release is
+  asked for by the main menu, not by this page.
 - **Download links.** A link from the GitHub API is used only if it leads to
   `github.com/<owner>/<repository>/releases/download/` of the repository in `releases`. Otherwise the site keeps
   the values from `site.ts`. The SHA-256 on the Start game screen is the `digest` GitHub computed for that file,
@@ -267,7 +282,7 @@ Sound, volume and language are kept in `localStorage`: `sacoop.sound`, `sacoop.v
 ```
 src/
   app/        entry, global styles, the page language
-  pages/      landing: the loading screen, the current screen, the footer
+  pages/      landing: the loading screen, the current screen, the footer; join: the invite link
   widgets/    menu screens: main-menu, downloads, briefing, stats, gallery, install, faq, community, changelog,
               settings, splash, footer
   features/   download (buttons, the latest release, the banner), lang, sound, lightbox

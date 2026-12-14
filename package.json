@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && node scripts/fsd-check.ts",
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && node scripts/fsd-check.ts && node scripts/invite-check.ts",
     "build": "npm run check && vite build",
     "preview": "vite preview"
   },

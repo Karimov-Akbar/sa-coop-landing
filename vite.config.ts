@@ -109,7 +109,9 @@ function screenPages(): Plugin {
     generateBundle(_, bundle) {
       const page = bundle['index.html'];
       if (page?.type !== 'asset') throw new Error('screen-pages: в сборке нет index.html');
-      for (const { id } of site.menu) this.emitFile({ type: 'asset', fileName: `${id}.html`, source: page.source });
+      for (const id of [...site.menu.map((item) => item.id), 'join']) {
+        this.emitFile({ type: 'asset', fileName: `${id}.html`, source: page.source });
+      }
       if (!isSet(site.siteUrl)) return;
       const root = esc(new URL(site.siteUrl).pathname);
       this.emitFile({

@@ -106,6 +106,19 @@ export type Site = {
     testers: { title: Text; people: { name: string; url: string }[] };
     siteVersion: Text;
   };
+  join: Screen & {
+    lead: Text;
+    open: Text;
+    chrome: Text;
+    code: Text;
+    password: Text;
+    copy: Text;
+    copied: Text;
+    pc: Text;
+    pcWithPassword: Text;
+    phone: Text;
+    broken: Text;
+  };
   settings: Screen & { sound: Text; volume: Text; language: Text; on: Text; off: Text; languages: Record<Lang, string> };
   sounds: Record<SoundName, string>;
 };

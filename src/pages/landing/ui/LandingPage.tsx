@@ -1,5 +1,5 @@
-import { useState, type ComponentType } from 'react';
-import { MissionPassed } from '@/features/download';
+import { useEffect, useState, type ComponentType } from 'react';
+import { fetchLatestReleases, MissionPassed } from '@/features/download';
 import { Briefing } from '@/widgets/briefing';
 import { Changelog } from '@/widgets/changelog';
 import { Community } from '@/widgets/community';
@@ -33,6 +33,7 @@ export function LandingPage() {
   const [splash, setSplash] = useState(true);
   const [os] = useState(detectOs);
   const place = useScreen();
+  useEffect(() => fetchLatestReleases(), []);
   if (splash) return <Splash onDone={() => setSplash(false)} />;
   const Current = SCREENS[place];
   return (

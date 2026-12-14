@@ -16,6 +16,8 @@ const parse = (): Place => {
   const id = decode(byPath ? location.pathname.replace(/^.*\/|\.html$/g, '') : location.hash.slice(1));
   return site.menu.find((item) => item.id === id)?.id ?? 'main';
 };
+export const isJoinPage = () => byPath && /\/join(?:\.html)?$/.test(location.pathname);
+
 const depthOf = () => (history.state as { depth?: number } | null)?.depth ?? 0;
 
 const screen = createStore<Place>(parse());

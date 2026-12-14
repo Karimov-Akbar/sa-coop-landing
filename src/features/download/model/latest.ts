@@ -86,10 +86,16 @@ async function fetchHistory(item: Download): Promise<Release[] | null> {
     .sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }));
 }
 
-for (const item of site.downloads.items) {
-  fetchLatest(item)
-    .then((got) => got && live.set({ ...live.get(), [item.id]: got }))
-    .catch(() => undefined);
+let started = false;
+
+export function fetchLatestReleases() {
+  if (started) return;
+  started = true;
+  for (const item of site.downloads.items) {
+    fetchLatest(item)
+      .then((got) => got && live.set({ ...live.get(), [item.id]: got }))
+      .catch(() => undefined);
+  }
 }
 
 export const useDownload = (item: Download): Download => ({ ...item, ...live.useValue()[item.id] });
