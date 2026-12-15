@@ -115,17 +115,22 @@ and Next when they do not fit.
 
 ### Invite link
 
-A phone host shares a game as a link from the SA:COOP window:
+The host, on a phone or on a PC, shares a game as a link from the SA:COOP window:
 `https://karimov-akbar.github.io/sa-coop-landing/join#g=<game>&k=<key>`. The link holds no code, address or
 password: `g` is the game's id in the lobby (16 hex characters) and `k` is the host's public key (64 hex
 characters). On Android the page at `/join` has an Open in SA:COOP button that hands both to the game through
 `intent://join?g=...&k=...#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`. The game sends the host a
 request, the host accepts it in the game, and the code reaches the friend encrypted, as in the open-games list. The
-jump happens only on a tap: the built-in browsers of Telegram and Discord block it without one. On other systems the
-page says that the link opens on an Android phone and that on a PC you join with the friend's code or through
-Steam. Letter case does not matter. Another length, another character, a missing, empty or extra field shows "The
-link is damaged", and an old link with `c=` shows "This link is out of date". `scripts/invite-check.ts` checks the
-reading and the Android link on every `npm run check`.
+jump happens only on a tap: the built-in browsers of Telegram and Discord block it without one.
+
+On Windows the same button leads to `sacoop://join?g=...&k=...`. The SA-COOP.exe launcher registers the `sacoop:` scheme
+when it starts, so on a PC where it has never run nothing opens. For that case the page has a Copy link button: the
+launcher and the F9 window take the link in the field for the code. Either way SA:COOP 0.3.6 or newer is needed, and
+the page says so. On other systems it says that the link opens on a Windows PC or an Android phone.
+
+Letter case does not matter. Another length, another character, a missing, empty or extra field shows "The link is
+damaged", and an old link with `c=` shows "This link is out of date". `scripts/invite-check.ts` checks the reading and
+the links of both buttons on every `npm run check`.
 
 ## How it behaves
 

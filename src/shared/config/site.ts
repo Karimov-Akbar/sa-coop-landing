@@ -823,9 +823,16 @@ export const site: Site = {
     lead: { ru: 'Друг зовёт вас в свою игру SA:COOP.', en: 'A friend invites you to their SA:COOP game.' },
     open: { ru: 'Открыть в SA:COOP', en: 'Open in SA:COOP' },
     chrome: { ru: 'Если ничего не открылось, откройте эту ссылку в Chrome.', en: 'If nothing opens, open this link in Chrome.' },
-    pc: {
-      ru: 'Ссылка открывается на телефоне Android с SA:COOP. На компьютере к другу подключаются по его коду или через Steam.',
-      en: 'This link opens on an Android phone with SA:COOP. On a PC you join your friend with their code or through Steam.',
+    paste: {
+      ru: 'Ничего не открылось? Скопируйте ссылку и вставьте её в лаунчере или в окне F9 вместо кода.',
+      en: 'Nothing opened? Copy the link and paste it in the launcher or in the F9 window instead of a code.',
+    },
+    copy: { ru: 'Скопировать ссылку', en: 'Copy link' },
+    copied: { ru: 'Скопировано', en: 'Copied' },
+    version: { ru: 'Нужен SA:COOP 0.3.6 или новее.', en: 'You need SA:COOP 0.3.6 or newer.' },
+    other: {
+      ru: 'Ссылка открывается на компьютере с Windows и на телефоне Android, где стоит SA:COOP.',
+      en: 'This link opens on a Windows PC or an Android phone with SA:COOP installed.',
     },
     old: { ru: 'Ссылка устарела. Попросите у друга новую.', en: 'This link is out of date. Ask your friend for a new one.' },
     broken: { ru: 'Ссылка повреждена. Попросите друга прислать её ещё раз.', en: 'The link is damaged. Ask your friend to send it again.' },

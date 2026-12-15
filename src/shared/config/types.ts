@@ -110,7 +110,11 @@ export type Site = {
     lead: Text;
     open: Text;
     chrome: Text;
-    pc: Text;
+    paste: Text;
+    copy: Text;
+    copied: Text;
+    version: Text;
+    other: Text;
     old: Text;
     broken: Text;
   };

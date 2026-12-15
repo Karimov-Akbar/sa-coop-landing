@@ -8,15 +8,23 @@
 .join__open {
   justify-content: flex-start;
   width: auto;
-  margin: calc(8 * var(--u)) 0 0;
+  margin: calc(8 * var(--u)) 0 calc(12 * var(--u));
   padding-left: calc(32 * var(--u));
   color: var(--menu-selected);
   font-size: max(20px, calc(19 * var(--u)));
   text-align: left;
+  white-space: nowrap;
 }
 
 .join__hint {
   color: var(--menu-dim);
+}
+
+.join__copy {
+  justify-content: flex-start;
+  width: auto;
+  margin-bottom: calc(8 * var(--u));
+  padding-left: calc(32 * var(--u));
 }
 
 .join__site {
@@ -37,7 +45,11 @@
     margin-left: 0;
   }
   .join__open,
+  .join__copy,
   .join__site {
     padding-left: calc(28 * var(--u) + 12px);
+  }
+  .join__open {
+    white-space: normal;
   }
 }

@@ -1,18 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LangSwitch } from '@/features/lang';
 import { site } from '@/shared/config';
 import { useLang } from '@/shared/lib/i18n';
 import { detectOs } from '@/shared/lib/platform';
 import { Helper } from '@/shared/ui/Helper';
 import { Screen } from '@/shared/ui/Screen';
-import { intentUrl, parseInvite } from '../lib/invite';
+import { desktopUrl, intentUrl, pageUrl, parseInvite, type Invite } from '../lib/invite';
 import './JoinPage.css';
+
+function CopyLink({ invite }: { invite: Invite }) {
+  const { t } = useLang();
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const copy = () =>
+    navigator.clipboard?.writeText(pageUrl(invite, location)).then(
+      () => setCopied(true),
+      () => setCopied(false),
+    );
+  return (
+    <button type="button" className="mi mi--small join__copy" onClick={copy}>
+      <span className="mi__label" aria-live="polite">
+        {t(copied ? site.join.copied : site.join.copy)}
+      </span>
+    </button>
+  );
+}
 
 export function JoinPage() {
   const { t } = useLang();
   const j = site.join;
   const [invite] = useState(() => parseInvite(location.hash));
-  const [android] = useState(() => detectOs() === 'android');
+  const [os] = useState(detectOs);
   return (
     <>
       <main>
@@ -20,15 +42,21 @@ export function JoinPage() {
           {invite && invite !== 'old' ? (
             <div className="screen__text join__body">
               <p>{t(j.lead)}</p>
-              {android ? (
+              {os === 'other' ? (
+                <p>{t(j.other)}</p>
+              ) : (
                 <>
-                  <a className="mi join__open" href={intentUrl(invite)}>
+                  <a className="mi join__open" href={os === 'android' ? intentUrl(invite) : desktopUrl(invite)}>
                     <span className="mi__label">{t(j.open)}</span>
                   </a>
-                  <p className="join__hint">{t(j.chrome)}</p>
+                  <p className="join__hint">{t(os === 'android' ? j.chrome : j.paste)}</p>
                 </>
-              ) : (
-                <p>{t(j.pc)}</p>
+              )}
+              {os === 'windows' && (
+                <>
+                  <CopyLink invite={invite} />
+                  <p className="join__hint">{t(j.version)}</p>
+                </>
               )}
             </div>
           ) : (

@@ -1,4 +1,4 @@
-import { intentUrl, parseInvite } from '../src/pages/join/lib/invite.ts';
+import { desktopUrl, intentUrl, pageUrl, parseInvite } from '../src/pages/join/lib/invite.ts';
 
 const G = '0123456789abcdef';
 const K = 'fedcba9876543210'.repeat(4);
@@ -35,10 +35,17 @@ for (const [hash, want] of cases) {
     console.error(`invite-check: ${hash} -> ${JSON.stringify(got)}`);
   }
 }
-const intent = intentUrl(ok);
-if (intent !== `intent://join?g=${G}&k=${K}#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`) {
-  failed++;
-  console.error(`invite-check: intent ${intent}`);
+const page = new URL(`https://example.com/site/join?from=chat#g=${G.toUpperCase()}&k=${K}`);
+const links: [string, string][] = [
+  [intentUrl(ok), `intent://join?g=${G}&k=${K}#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`],
+  [desktopUrl(ok), `sacoop://join?g=${G}&k=${K}`],
+  [pageUrl(ok, page), `https://example.com/site/join#g=${G}&k=${K}`],
+];
+for (const [got, want] of links) {
+  if (got !== want) {
+    failed++;
+    console.error(`invite-check: ${got} instead of ${want}`);
+  }
 }
 if (failed) process.exit(1);
-console.log(`invite-check: ${cases.length + 1} cases pass`);
+console.log(`invite-check: ${cases.length + links.length} cases pass`);

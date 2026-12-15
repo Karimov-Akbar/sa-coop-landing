@@ -17,6 +17,12 @@ export function parseInvite(hash: string): Invite | 'old' | null {
   return { game, key };
 }
 
-export function intentUrl({ game, key }: Invite) {
-  return `intent://join?g=${game}&k=${key}#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`;
-}
+const query = ({ game, key }: Invite) => `g=${game}&k=${key}`;
+
+export const intentUrl = (invite: Invite) =>
+  `intent://join?${query(invite)}#Intent;scheme=sacoop;package=com.rockstargames.gtasa;end`;
+
+export const desktopUrl = (invite: Invite) => `sacoop://join?${query(invite)}`;
+
+export const pageUrl = (invite: Invite, page: { origin: string; pathname: string }) =>
+  `${page.origin}${page.pathname}#${query(invite)}`;
