@@ -114,6 +114,7 @@ export type Site = {
     copy: Text;
     copied: Text;
     version: Text;
+    tab: Text;
     other: Text;
     old: Text;
     broken: Text;

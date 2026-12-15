@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { LangSwitch } from '@/features/lang';
 import { site } from '@/shared/config';
 import { useLang } from '@/shared/lib/i18n';
-import { detectOs } from '@/shared/lib/platform';
+import { detectOs, isFramed } from '@/shared/lib/platform';
 import { Helper } from '@/shared/ui/Helper';
 import { Screen } from '@/shared/ui/Screen';
 import { desktopUrl, intentUrl, pageUrl, parseInvite, type Invite } from '../lib/invite';
@@ -35,6 +35,7 @@ export function JoinPage() {
   const j = site.join;
   const [invite] = useState(() => parseInvite(location.hash));
   const [os] = useState(detectOs);
+  const framed = isFramed();
   return (
     <>
       <main>
@@ -42,7 +43,11 @@ export function JoinPage() {
           {invite && invite !== 'old' ? (
             <div className="screen__text join__body">
               <p>{t(j.lead)}</p>
-              {os === 'other' ? (
+              {framed ? (
+                <a className="mi mi--small join__copy" href={pageUrl(invite, location)} target="_blank" rel="noopener noreferrer">
+                  <span className="mi__label">{t(j.tab)}</span>
+                </a>
+              ) : os === 'other' ? (
                 <p>{t(j.other)}</p>
               ) : (
                 <>
@@ -52,7 +57,7 @@ export function JoinPage() {
                   <p className="join__hint">{t(os === 'android' ? j.chrome : j.paste)}</p>
                 </>
               )}
-              {os === 'windows' && (
+              {os === 'windows' && !framed && (
                 <>
                   <CopyLink invite={invite} />
                   <p className="join__hint">{t(j.version)}</p>

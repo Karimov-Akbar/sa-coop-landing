@@ -205,7 +205,10 @@ language, the sound switch and the volume, and checks them when it reads them ba
   browser blocks it and writes "Refused to load" in the console.
 - **The invite link.** It holds no code, address or password, only the game's id and the host's public key. They
   ride only after `#`, and a browser never sends that part to the server. The page sends them nowhere, keeps them
-  nowhere and makes no requests of its own: the latest release is asked for by the main menu, not by this page.
+  nowhere and makes no requests of its own: the latest release is asked for by the main menu, not by this page. Inside
+  another site's frame it shows only an Open in a new tab button: on a PC a click on Open in SA:COOP sends the request at
+  once, so another page must not be able to slip that button under its own. GitHub Pages sends no header against frames, and
+  `frame-ancestors` does not work in a meta tag, so the page checks it itself.
 - **Download links.** A link from the GitHub API is used only if it leads to
   `github.com/<owner>/<repository>/releases/download/` of the repository in `releases`. Otherwise the site keeps
   the values from `site.ts`. The SHA-256 on the Start game screen is the `digest` GitHub computed for that file,

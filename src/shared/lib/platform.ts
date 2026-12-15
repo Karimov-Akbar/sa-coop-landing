@@ -7,6 +7,8 @@ export function detectOs(): Os {
   return 'other';
 }
 
+export const isFramed = () => window.top !== window.self;
+
 export const isTouchOnly = () => matchMedia('(hover: none)').matches;
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

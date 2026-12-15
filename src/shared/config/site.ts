@@ -830,6 +830,7 @@ export const site: Site = {
     copy: { ru: 'Скопировать ссылку', en: 'Copy link' },
     copied: { ru: 'Скопировано', en: 'Copied' },
     version: { ru: 'Нужен SA:COOP 0.3.6 или новее.', en: 'You need SA:COOP 0.3.6 or newer.' },
+    tab: { ru: 'Открыть в новой вкладке', en: 'Open in a new tab' },
     other: {
       ru: 'Ссылка открывается на компьютере с Windows и на телефоне Android, где стоит SA:COOP.',
       en: 'This link opens on a Windows PC or an Android phone with SA:COOP installed.',
