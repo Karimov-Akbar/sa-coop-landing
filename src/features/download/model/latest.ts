@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { site, type Download, type Release, type ReleaseSection, type Text } from '@/shared/config';
 import { createStore } from '@/shared/lib/store';
 
-type Live = Pick<Download, 'version' | 'size' | 'date' | 'file' | 'url' | 'sha256'>;
+type Live = Pick<Download, 'version' | 'size' | 'date' | 'file' | 'url' | 'sha256' | 'manual'>;
 type Asset = { name?: unknown; size?: unknown; state?: unknown; browser_download_url?: unknown; digest?: unknown } | null;
 type Rel = { tag_name?: unknown; published_at?: unknown; body?: unknown; draft?: unknown; prerelease?: unknown; assets?: unknown } | null;
 
@@ -56,22 +56,29 @@ async function fetchLatest(item: Download): Promise<Live | null> {
   if (!rel || !entry || !Array.isArray(rel.assets)) return null;
   notes.set({ ...notes.get(), [item.id]: entry });
   const { version, date } = entry;
-  const [head, tail] = stemOf(item.file).split(item.version);
-  const fits = (name: string) => {
-    const stem = stemOf(name);
-    if (tail === undefined) return stem === head;
-    const middle = stem.slice(head.length, stem.length - tail.length);
-    return stem.startsWith(head) && stem.endsWith(tail) && /^\d+(\.\d+)+$/.test(middle);
+  const pick = (file: string) => {
+    const [head, tail] = stemOf(file).split(item.version);
+    const fits = (name: string) => {
+      const stem = stemOf(name);
+      if (tail === undefined) return stem === head;
+      const middle = stem.slice(head.length, stem.length - tail.length);
+      return stem.startsWith(head) && stem.endsWith(tail) && /^\d+(\.\d+)+$/.test(middle);
+    };
+    const fitting = (rel.assets as Asset[]).filter((a) => typeof a?.name === 'string' && fits(a.name));
+    const asset = fitting.find((a) => a?.name === file) ?? fitting[0];
+    const url = asset?.browser_download_url;
+    if (asset?.state !== 'uploaded' || typeof asset.size !== 'number' || typeof url !== 'string') return null;
+    const link = new URL(url);
+    const download = `/${repo}/releases/download/`.toLowerCase();
+    if (link.origin !== 'https://github.com' || !link.pathname.toLowerCase().startsWith(download)) return null;
+    return { asset, size: asset.size, url: link.href };
   };
-  const fitting = (rel.assets as Asset[]).filter((a) => typeof a?.name === 'string' && fits(a.name));
-  const asset = fitting.find((a) => a?.name === item.file) ?? fitting[0];
-  const url = asset?.browser_download_url;
-  if (asset?.state !== 'uploaded' || typeof asset.size !== 'number' || typeof url !== 'string') return null;
-  const link = new URL(url);
-  const download = `/${repo}/releases/download/`.toLowerCase();
-  if (link.origin !== 'https://github.com' || !link.pathname.toLowerCase().startsWith(download)) return null;
-  const sha256 = typeof asset.digest === 'string' ? /^sha256:([0-9a-f]{64})$/.exec(asset.digest)?.[1] : undefined;
-  return { version, date, size: sizeOf(asset.size), file: String(asset.name), url: link.href, sha256 };
+  const main = pick(item.file);
+  if (!main) return null;
+  const sha256 = typeof main.asset.digest === 'string' ? /^sha256:([0-9a-f]{64})$/.exec(main.asset.digest)?.[1] : undefined;
+  const extra = item.manual?.file ? pick(item.manual.file) : null;
+  const manual = item.manual && extra ? { ...item.manual, url: extra.url } : item.manual;
+  return { version, date, size: sizeOf(main.size), file: String(main.asset.name), url: main.url, sha256, manual };
 }
 
 async function fetchHistory(item: Download): Promise<Release[] | null> {

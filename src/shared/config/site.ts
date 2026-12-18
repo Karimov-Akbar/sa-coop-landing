@@ -318,6 +318,11 @@ export const site: Site = {
         date: '2026-12-18',
         file: 'SA-COOP-Android-0.3.6.zip',
         url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-0.3.6.zip`,
+        manual: {
+          label: { ru: 'Маленький APK: игру скачает сам', en: 'Small APK: it downloads the game itself' },
+          url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-Launcher-0.3.6.apk`,
+          file: 'SA-COOP-Android-Launcher-0.3.6.apk',
+        },
         releases: `${ANDROID_REPO}/releases`,
         mirror: {
           label: { ru: 'Зеркало на LibertyCity', en: 'Mirror on LibertyCity' },
@@ -411,12 +416,16 @@ export const site: Site = {
         ],
         notes: [
           {
+            ru: 'Есть и маленький APK `SA-COOP-Android-Launcher-<версия>.apk`, около 65 МБ. Его лаунчер сам скачает игру, это около 2,8 ГБ, а после обрыва продолжит с того же места. Нужно около 3,5 ГБ свободного места.',
+            en: 'There is a small APK too, `SA-COOP-Android-Launcher-<version>.apk`, about 65 MB. Its launcher downloads the game by itself, about 2.8 GB, and goes on from the same place after a break. About 3.5 GB of free space is needed.',
+          },
+          {
             ru: 'Новый APK SA:COOP ставится поверх старого, и сохранения с настройками остаются.',
             en: 'A newer SA:COOP APK installs over the old one, and the saves and settings stay.',
           },
           {
-            ru: 'Android останавливает игру, если её свернуть или погасить экран, и через 15-20 секунд сервер отключает такого игрока.',
-            en: 'Android stops a game that is minimized or whose screen goes off, and the server drops such a player after 15-20 seconds.',
+            ru: 'Свёрнутая игра по сети не теряет связь, пока в шторке висит уведомление SA:COOP. При первом запуске разрешите лаунчеру уведомления.',
+            en: 'A minimised online game keeps its connection while the SA:COOP notification is in the shade. Allow the launcher to show notifications at the first start.',
           },
         ],
       },
