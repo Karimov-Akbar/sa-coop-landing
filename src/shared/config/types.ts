@@ -22,6 +22,7 @@ export type Download = {
   file: string;
   url: string;
   sha256?: string;
+  manual?: { label: Text; url: string };
   releases: string;
   mirror: { label: Text; url: string };
   requirements: Text[];

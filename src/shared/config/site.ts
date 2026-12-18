@@ -286,11 +286,15 @@ export const site: Site = {
         id: 'pc',
         title: { ru: 'ПК (Windows)', en: 'PC (Windows)' },
         button: { ru: 'Скачать для ПК', en: 'Download for PC' },
-        version: '0.3.5',
-        size: { ru: '512 МБ', en: '512 MB' },
-        date: '2026-12-04',
-        file: 'SA-COOP.zip',
-        url: `${PC_REPO}/releases/latest/download/SA-COOP.zip`,
+        version: '0.3.6',
+        size: { ru: '10 МБ', en: '10 MB' },
+        date: '2026-12-18',
+        file: 'SA-COOP.exe',
+        url: `${PC_REPO}/releases/latest/download/SA-COOP.exe`,
+        manual: {
+          label: { ru: 'Архив для ручной установки', en: 'Archive for manual installation' },
+          url: `${PC_REPO}/releases/latest/download/SA-COOP.zip`,
+        },
         releases: `${PC_REPO}/releases`,
         mirror: {
           label: { ru: 'Зеркало на LibertyCity', en: 'Mirror on LibertyCity' },
@@ -309,11 +313,11 @@ export const site: Site = {
         id: 'android',
         title: { ru: 'Android (APK)', en: 'Android (APK)' },
         button: { ru: 'Скачать для Android', en: 'Download for Android' },
-        version: '0.3.5',
+        version: '0.3.6',
         size: { ru: '2 ГБ', en: '2 GB' },
-        date: '2026-12-04',
-        file: 'SA-COOP-Android-0.3.5.zip',
-        url: `${ANDROID_REPO}/releases/download/v0.3.5/SA-COOP-Android-0.3.5.zip`,
+        date: '2026-12-18',
+        file: 'SA-COOP-Android-0.3.6.zip',
+        url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-0.3.6.zip`,
         releases: `${ANDROID_REPO}/releases`,
         mirror: {
           label: { ru: 'Зеркало на LibertyCity', en: 'Mirror on LibertyCity' },
@@ -344,16 +348,16 @@ export const site: Site = {
             en: 'You need GTA San Andreas 1.0 US, clean or a modded build. If your game comes from Steam or the Rockstar Games Launcher, downgrade it to 1.0 US first, for example with GTA SA Downgrader.',
           },
           {
-            ru: 'Скачайте `SA-COOP.zip` и распакуйте его в папку игры, чтобы `coop.asi`, `install.bat` и папка `coop` оказались рядом с `gta_sa.exe`.',
-            en: 'Download `SA-COOP.zip` and unpack it into the game folder so that `coop.asi`, `install.bat` and the `coop` folder end up next to `gta_sa.exe`.',
+            ru: 'Скачайте лаунчер `SA-COOP.exe` и запустите его. Если Windows покажет окно «Система Windows защитила ваш компьютер», нажмите «Подробнее», потом «Выполнить в любом случае».',
+            en: 'Download the launcher, `SA-COOP.exe`, and run it. If Windows shows “Windows protected your PC”, click More info, then Run anyway.',
           },
           {
-            ru: 'Запустите `install.bat`. В чистой игре он поставит загрузчик ASI-плагинов, а если загрузчик уже есть, ничего не изменит.',
-            en: 'Run `install.bat`. In a clean game it installs an ASI plugin loader, and in a build that already has one it changes nothing.',
+            ru: 'Лаунчер сам найдёт игру. Если не нашёл, выберите папку, где лежит `gta_sa.exe`. Нажмите «Установить» и дождитесь конца загрузки.',
+            en: 'The launcher finds the game by itself. If it does not, choose the folder with `gta_sa.exe`. Click Install and wait for the download to finish.',
           },
           {
-            ru: 'Запустите игру. Окно SA:COOP откроется в главном меню, потом его вызывает клавиша `F9`. Впишите ник.',
-            en: 'Start the game. The SA:COOP window opens in the main menu, and later you bring it up with `F9`. Enter your nickname.',
+            ru: 'Нажмите «Начать игру». Окно SA:COOP откроется в главном меню, потом его вызывает клавиша `F9`. Впишите ник.',
+            en: 'Click Start game. The SA:COOP window opens in the main menu, and later you bring it up with `F9`. Enter your nickname.',
           },
           {
             ru: 'Хост открывает вкладку «Создать игру», выбирает сохранение и число игроков и нажимает «Создать сервер». Код вида `XXXXX-XXXXX-XXXXX-XXXXX` он отправляет друзьям.',
@@ -370,12 +374,16 @@ export const site: Site = {
             en: 'The code contains the host’s external IP address, so only send it to the people you play with.',
           },
           {
-            ru: 'Чтобы обновиться, распакуйте новый архив поверх старых файлов. `install.bat` второй раз запускать не нужно.',
-            en: 'To update, unpack the new archive over the old files. You don’t need to run `install.bat` again.',
+            ru: 'Новые версии мода ставит лаунчер.',
+            en: 'The launcher installs new versions of the mod.',
+          },
+          {
+            ru: 'Можно и без лаунчера. Распакуйте архив `SA-COOP.zip` в папку игры, чтобы `coop.asi`, `install.bat` и папка `coop` оказались рядом с `gta_sa.exe`, и запустите `install.bat`. Новую версию распаковывайте поверх старых файлов.',
+            en: 'You can do without the launcher. Unpack `SA-COOP.zip` into the game folder so that `coop.asi`, `install.bat` and the `coop` folder end up next to `gta_sa.exe`, and run `install.bat`. Unpack a new version over the old files.',
           },
           {
             ru: 'Подробная инструкция лежит в архиве в файле `Инструкция.txt`.',
-            en: 'The archive also holds a detailed guide in Russian, `Инструкция.txt`.',
+            en: 'The archive also holds a detailed guide, `Guide.txt`.',
           },
         ],
       },
@@ -388,13 +396,13 @@ export const site: Site = {
             en: 'Download `SA-COOP-Android-<version>.zip` and unpack it with the phone’s file manager or ZArchiver. Inside is one APK: GTA San Andreas for Android 2.11.311 with SA:COOP. If unpacking stops with an error, the archive did not download whole: download it again, best without a VPN or a download accelerator.',
           },
           {
-            ru: 'Если игра уже стоит, скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. APK подписан другим ключом и поверх игры не встанет, а удаление игры стирает эту папку.',
-            en: 'If the game is already installed, copy your saves, the `GTASAsf*.b` files from `Android/data/com.rockstargames.gtasa/files`. The APK is signed with another key and does not install over the game, and removing the game removes that folder.',
+            ru: 'SA:COOP прошлой версии обновляется этим APK поверх, и сохранения остаются. Если стоит обычная игра, скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. APK подписан другим ключом и поверх игры не встанет, а удаление игры стирает эту папку.',
+            en: 'An older SA:COOP updates over to this APK, and the saves stay. If you have the ordinary game, copy your saves, the `GTASAsf*.b` files from `Android/data/com.rockstargames.gtasa/files`. The APK is signed with another key and does not install over the game, and removing the game removes that folder.',
           },
-          { ru: 'Удалите игру, установите APK и верните сохранения на место.', en: 'Remove the game, install the APK and put the saves back.' },
+          { ru: 'Удалите обычную игру, установите APK и верните сохранения на место.', en: 'Remove the ordinary game, install the APK and put the saves back.' },
           {
-            ru: 'Запустите игру. Плитка SA:COOP в главном меню открывает окно мода, а в игре это кнопка SA:COOP вверху экрана. Впишите ник.',
-            en: 'Start the game. The SA:COOP tile in the main menu opens the mod’s window, and in the game it is the SA:COOP button at the top. Enter your nickname.',
+            ru: 'Откройте SA:COOP. Сначала появится лаунчер, в нём нажмите «Начать игру». Плитка SA:COOP в главном меню открывает окно мода, а в игре это кнопка SA:COOP вверху экрана. Впишите ник.',
+            en: 'Open SA:COOP. The launcher comes first, and there you tap Start the game. The SA:COOP tile in the main menu opens the mod’s window, and in the game it is the SA:COOP button at the top. Enter your nickname.',
           },
           {
             ru: 'Хост создаёт игру на вкладке «Создать игру», а друг вставляет код на вкладке «Подключиться». Без интернета хост включает точку доступа, а остальные подключаются к его Wi-Fi и нажимают «Найти игру рядом».',
@@ -502,8 +510,8 @@ export const site: Site = {
         {
           q: { ru: 'Нужно ли обновляться всем?', en: 'Does everyone need to update?' },
           a: {
-            ru: 'Да. Разные версии мода друг к другу не подключаются, и у телефонов должна быть та же версия. Новый архив распаковывается поверх старых файлов, а `install.bat` второй раз запускать не нужно.',
-            en: 'Yes. Different versions of the mod do not connect to each other, and phones need the same version too. The new archive is unpacked over the old files, and you don’t need to run `install.bat` again.',
+            ru: 'Да. Разные версии мода друг к другу не подключаются, и у телефонов должна быть та же версия. Новую версию ставит лаунчер. Без лаунчера распакуйте новый архив поверх старых файлов, `install.bat` второй раз запускать не нужно.',
+            en: 'Yes. Different versions of the mod do not connect to each other, and phones need the same version too. The launcher installs the new version. Without it, unpack the new archive over the old files, and you don’t need to run `install.bat` again.',
           },
         },
         {
@@ -514,10 +522,17 @@ export const site: Site = {
           },
         },
         {
-          q: { ru: 'Как проверить, что архив настоящий?', en: 'How do I check that the archive is genuine?' },
+          q: { ru: 'Windows не даёт запустить SA-COOP.exe. Что делать?', en: 'Windows does not let me run SA-COOP.exe. What now?' },
           a: {
-            ru: 'Скачивайте мод только с этого сайта или со страницы релизов на GitHub. На экране «Начать игру» указан SHA-256 файла, а у скачанного архива его покажет команда `certutil -hashfile SA-COOP.zip SHA256`. Если строки не совпадают, файл подменён.',
-            en: 'Download the mod only from this site or from the releases page on GitHub. The Start game screen shows the file’s SHA-256, and the command `certutil -hashfile SA-COOP.zip SHA256` prints it for the downloaded archive. If the two do not match, the file has been replaced.',
+            ru: 'У лаунчера нет цифровой подписи, поэтому Windows предупреждает о нём. Нажмите «Подробнее», потом «Выполнить в любом случае». Если не хочется запускать лаунчер, скачайте архив и поставьте мод вручную.',
+            en: 'The launcher has no digital signature, so Windows warns about it. Click More info, then Run anyway. If you would rather not run the launcher, download the archive and install the mod by hand.',
+          },
+        },
+        {
+          q: { ru: 'Как проверить, что файл настоящий?', en: 'How do I check that the file is genuine?' },
+          a: {
+            ru: 'Скачивайте мод только с этого сайта или со страницы релизов на GitHub. На экране «Начать игру» указан SHA-256 лаунчера, а у скачанного файла его покажет команда `certutil -hashfile SA-COOP.exe SHA256`. Если строки не совпадают, файл подменён. SHA-256 архива `SA-COOP.zip` указан на странице релиза.',
+            en: 'Download the mod only from this site or from the releases page on GitHub. The Start game screen shows the launcher’s SHA-256, and the command `certutil -hashfile SA-COOP.exe SHA256` prints it for the downloaded file. If the two do not match, the file has been replaced. The SHA-256 of `SA-COOP.zip` is on the release page.',
           },
         },
         {
@@ -546,8 +561,8 @@ export const site: Site = {
         {
           q: { ru: 'APK не устанавливается. Почему?', en: 'The APK does not install. Why?' },
           a: {
-            ru: 'Если игра уже стоит, APK поверх неё не встанет: он подписан другим ключом. Удаление игры стирает её папку, поэтому сначала скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. Потом удалите игру, установите APK и верните сохранения на место.',
-            en: 'If the game is already installed, the APK does not go over it: it is signed with another key. Removing the game removes its folder, so first copy your saves, the `GTASAsf*.b` files from `Android/data/com.rockstargames.gtasa/files`. Then remove the game, install the APK and put the saves back.',
+            ru: 'Если стоит обычная игра, APK поверх неё не встанет: он подписан другим ключом. Удаление игры стирает её папку, поэтому сначала скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. Потом удалите игру, установите APK и верните сохранения на место.',
+            en: 'If you have the ordinary game, the APK does not go over it: it is signed with another key. Removing the game removes its folder, so first copy your saves, the `GTASAsf*.b` files from `Android/data/com.rockstargames.gtasa/files`. Then remove the game, install the APK and put the saves back.',
           },
         },
         {
@@ -616,15 +631,15 @@ export const site: Site = {
         {
           q: { ru: 'Что такое SkyGFX и как его выключить?', en: 'What is SkyGFX and how do I turn it off?' },
           a: {
-            ru: 'В APK лежит SkyGFX Mobile от RusJJ, сделанный для версии игры 2.10. Мод подгоняет под 2.11.311 его погоду, пост-эффекты, отражения, солнце и цвет воды, а шейдеры, цветовой фильтр, луна, фары и зеркало не работают. Кнопка «SkyGFX: вкл / выкл» внизу окна SA:COOP в главном меню включает и выключает его со следующего запуска. Если игра вылетела, пока SkyGFX запускался, следующий запуск идёт без него.',
-            en: 'The APK holds SkyGFX Mobile by RusJJ, made for version 2.10 of the game. The mod fits its weather, post effects, reflections, sun and water colour to 2.11.311, while its shaders, colour filter, moon, headlights and mirror do not work. The SkyGFX: on / off button at the bottom of the SA:COOP window in the main menu turns it on or off from the next start. If the game crashed while SkyGFX was starting, the next start goes without it.',
+            ru: 'В APK лежит SkyGFX Mobile от RusJJ, сделанный для версии игры 2.10. Мод подгоняет под 2.11.311 его погоду, пост-эффекты, отражения, солнце, цвет воды и цветовой фильтр, а луна, фары, зеркало и его обработка машин и зданий не работают. Кнопка «Цвета» рядом выбирает фильтр: как на PS2, как на ПК, как в телефонной версии или без него. Кнопка «SkyGFX: вкл / выкл» внизу окна SA:COOP в главном меню включает и выключает его со следующего запуска. Если игра вылетела, пока SkyGFX запускался, следующий запуск идёт без него.',
+            en: 'The APK holds SkyGFX Mobile by RusJJ, made for version 2.10 of the game. The mod fits its weather, post effects, reflections, sun, water colour and colour filter to 2.11.311, while its moon, headlights, mirror and its drawing of cars and buildings do not work. The Colours button beside it picks the filter: as on the PS2, as on the PC, as in the phone’s game, or none. The SkyGFX: on / off button at the bottom of the SA:COOP window in the main menu turns it on or off from the next start. If the game crashed while SkyGFX was starting, the next start goes without it.',
           },
         },
         {
           q: { ru: 'Работают ли другие моды?', en: 'Do other mods work?' },
           a: {
-            ru: 'Моды AML для версий 2.00 и 2.10 ищут библиотеку той игры и в 2.11.311 не запускаются. Свои скины можно положить в `Android/data/com.rockstargames.gtasa/files/coop/skins` парой файлов .dff и .txd с одним именем. Другой игрок видит такой скин, если у него лежат те же файлы.',
-            en: 'AML mods for versions 2.00 and 2.10 look for that game’s library and do not start in 2.11.311. Your own skins go into `Android/data/com.rockstargames.gtasa/files/coop/skins` as a .dff and .txd pair with one name. Another player sees such a skin if the same files are on their phone.',
+            ru: 'Да. Текстуры, модели и звуки, например PC Assets, добавляются в лаунчере: «Настройки», «Графика», «Моды графики». Многие 64-битные моды AML для 2.10 работают, их файлы кладут в `Android/data/com.rockstargames.gtasa/mods`. Моды для 2.00 и CLEO не работают. Свои скины можно положить в `Android/data/com.rockstargames.gtasa/files/coop/skins` парой файлов .dff и .txd с одним именем. Другой игрок видит такой скин, если у него лежат те же файлы.',
+            en: 'Yes. Textures, models and sounds, PC Assets for example, are added in the launcher: Settings, Picture, Graphics mods. Many 64-bit AML mods for 2.10 work, and their files go into `Android/data/com.rockstargames.gtasa/mods`. Mods for 2.00 and CLEO do not work. Your own skins go into `Android/data/com.rockstargames.gtasa/files/coop/skins` as a .dff and .txd pair with one name. Another player sees such a skin if the same files are on their phone.',
           },
         },
         {
@@ -678,6 +693,15 @@ export const site: Site = {
     names: { pc: { ru: 'ПК', en: 'PC' }, android: { ru: 'Android', en: 'Android' } },
     items: {
       pc: [
+        {
+          version: '0.3.6',
+          date: '2026-12-18',
+          url: `${PC_REPO}/releases/tag/v0.3.6`,
+          items: {
+            ru: ['Лаунчер SA-COOP.exe', 'Вход по ссылке', 'Приглашение через Steam', 'Открытые игры', 'Вернуться к хосту', 'Шифрование', 'Громкость каждого игрока', 'Статус в Discord', 'Кузов пикапа', 'Магнит у напарника-пилота', 'Перенос вместе с машиной', 'Тюнинг и нитро'],
+            en: ['The SA-COOP.exe launcher', 'Joining by a link', 'Steam invites', 'Open games', 'Back to the host', 'Encryption', 'Volume for every player', 'Discord status', 'The pickup bed', 'The magnet for a partner pilot', 'Teleporting with the car', 'Tuning and nitro'],
+          },
+        },
         {
           version: '0.3.5',
           date: '2026-12-04',
@@ -780,6 +804,15 @@ export const site: Site = {
         },
       ],
       android: [
+        {
+          version: '0.3.6',
+          date: '2026-12-18',
+          url: `${ANDROID_REPO}/releases/tag/v0.3.6`,
+          items: {
+            ru: ['Лаунчер', 'Вход по ссылке', 'Открытые игры', 'Шифрование', 'Громкость каждого игрока', 'Телепорт к метке', 'Ручная стрельба из машины', 'Цвета SkyGFX', 'Картинки как на ПК', 'Моды графики', 'Моды AML для 2.10', 'Игра в свёрнутом виде'],
+            en: ['The launcher', 'Joining by a link', 'Open games', 'Encryption', 'Volume for every player', 'Teleport to the marker', 'Manual drive-by', 'SkyGFX colours', 'Pictures as on the PC', 'Graphics mods', 'AML mods for 2.10', 'Playing minimised'],
+          },
+        },
         {
           version: '0.3.5',
           date: '2026-12-04',

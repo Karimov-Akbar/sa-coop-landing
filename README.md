@@ -34,7 +34,8 @@ do what, as the game does.
 ### Start game
 
 The download screen. Two buttons give the mod for PC and for Android, each with the version and the size of the
-latest release. The visitor's own system comes first: a visitor on an Android phone lands on the Android button.
+latest release. The PC button gives the launcher, and a small link under it gives the archive for manual installation.
+The visitor's own system comes first: a visitor on an Android phone lands on the Android button.
 Below are the date, the file name and its SHA-256, what you need to play, a reminder that all players need the same
 version, a mirror on LibertyCity and the list of all versions on GitHub. When a download starts, the game's "Mission
 passed!" banner shows up with its tune.
@@ -258,8 +259,9 @@ middle, `back8` is wide on the right, the others are squares on the right.
 ### When a new version of the mod comes out
 
 The version, size, date, file name, SHA-256 and download link come from the latest release on GitHub (the repository from
-`releases` of each `downloads.items` entry). The file is found by `file`, where the version and the extension may be
-any: `SA-COOP.zip`, `SA-COOP-Android-<version>.zip`. The values in `site.ts` are shown until GitHub answers and when
+`releases` of each `downloads.items` entry). The file is found by `file`, where the version may be any:
+`SA-COOP.exe`, `SA-COOP-Android-<version>.zip`. Without a file of that very name, one with another extension is taken. The
+archive for manual installation is `manual`, and its link always leads to the latest release. The values in `site.ts` are shown until GitHub answers and when
 it does not answer (GitHub allows 60 requests an hour from one address: the site makes two when it opens and one
 more for each platform shown on Updates). They are worth updating with a release,
 but the buttons work without that.

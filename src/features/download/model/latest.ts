@@ -63,7 +63,8 @@ async function fetchLatest(item: Download): Promise<Live | null> {
     const middle = stem.slice(head.length, stem.length - tail.length);
     return stem.startsWith(head) && stem.endsWith(tail) && /^\d+(\.\d+)+$/.test(middle);
   };
-  const asset = (rel.assets as Asset[]).find((a) => typeof a?.name === 'string' && fits(a.name));
+  const fitting = (rel.assets as Asset[]).filter((a) => typeof a?.name === 'string' && fits(a.name));
+  const asset = fitting.find((a) => a?.name === item.file) ?? fitting[0];
   const url = asset?.browser_download_url;
   if (asset?.state !== 'uploaded' || typeof asset.size !== 'number' || typeof url !== 'string') return null;
   const link = new URL(url);
