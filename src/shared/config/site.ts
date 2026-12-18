@@ -314,14 +314,14 @@ export const site: Site = {
         title: { ru: 'Android (APK)', en: 'Android (APK)' },
         button: { ru: 'Скачать для Android', en: 'Download for Android' },
         version: '0.3.6',
-        size: { ru: '2 ГБ', en: '2 GB' },
+        size: { ru: '62 МБ', en: '62 MB' },
         date: '2026-12-18',
-        file: 'SA-COOP-Android-0.3.6.zip',
-        url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-0.3.6.zip`,
+        file: 'SA-COOP-Android-Launcher-0.3.6.apk',
+        url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-Launcher-0.3.6.apk`,
         manual: {
-          label: { ru: 'Маленький APK: игру скачает сам', en: 'Small APK: it downloads the game itself' },
-          url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-Launcher-0.3.6.apk`,
-          file: 'SA-COOP-Android-Launcher-0.3.6.apk',
+          label: { ru: 'Архив для ручной установки', en: 'Archive for manual installation' },
+          url: `${ANDROID_REPO}/releases/download/v0.3.6/SA-COOP-Android-0.3.6.zip`,
+          file: 'SA-COOP-Android-0.3.6.zip',
         },
         releases: `${ANDROID_REPO}/releases`,
         mirror: {
@@ -331,10 +331,13 @@ export const site: Site = {
         requirements: [
           { ru: '64-битный телефон (arm64-v8a) с Android 9 или новее', en: 'A 64-bit phone (arm64-v8a) with Android 9 or newer' },
           {
-            ru: 'В архиве один APK: GTA San Andreas для Android 2.11.311 с SA:COOP',
-            en: 'The archive holds one APK: GTA San Andreas for Android 2.11.311 with SA:COOP',
+            ru: 'Лаунчер сам скачает игру, около 2,8 ГБ: нужно около 3,5 ГБ свободного места',
+            en: 'The launcher downloads the game by itself, about 2.8 GB: about 3.5 GB of free space is needed',
           },
-          { ru: 'Архив распаковывается файловым менеджером телефона или ZArchiver', en: 'Unpack the archive with the phone’s file manager or ZArchiver' },
+          {
+            ru: 'В архиве для ручной установки вся игра сразу, около 2 ГБ: распакуйте его ZArchiver',
+            en: 'The archive for manual installation holds the whole game, about 2 GB: unpack it with ZArchiver',
+          },
         ],
       },
     ],
@@ -397,8 +400,8 @@ export const site: Site = {
         steps: [
           { ru: 'Нужен 64-битный телефон (arm64-v8a) с Android 9 или новее.', en: 'You need a 64-bit phone (arm64-v8a) with Android 9 or newer.' },
           {
-            ru: 'Скачайте `SA-COOP-Android-<версия>.zip` и распакуйте его файловым менеджером телефона или ZArchiver. Внутри один APK: GTA San Andreas для Android 2.11.311 с SA:COOP. Если распаковка остановилась с ошибкой, архив скачался не целиком: скачайте его заново, лучше без VPN и ускорителей загрузки.',
-            en: 'Download `SA-COOP-Android-<version>.zip` and unpack it with the phone’s file manager or ZArchiver. Inside is one APK: GTA San Andreas for Android 2.11.311 with SA:COOP. If unpacking stops with an error, the archive did not download whole: download it again, best without a VPN or a download accelerator.',
+            ru: 'Скачайте лаунчер `SA-COOP-Android-Launcher-<версия>.apk`, около 65 МБ. После установки он сам скачает игру, около 2,8 ГБ, а после обрыва продолжит с того же места.',
+            en: 'Download the launcher, `SA-COOP-Android-Launcher-<version>.apk`, about 65 MB. Once installed, it downloads the game by itself, about 2.8 GB, and goes on from the same place after a break.',
           },
           {
             ru: 'SA:COOP прошлой версии обновляется этим APK поверх, и сохранения остаются. Если стоит обычная игра, скопируйте свои сохранения, файлы `GTASAsf*.b` из `Android/data/com.rockstargames.gtasa/files`. APK подписан другим ключом и поверх игры не встанет, а удаление игры стирает эту папку.',
@@ -416,8 +419,8 @@ export const site: Site = {
         ],
         notes: [
           {
-            ru: 'Есть и маленький APK `SA-COOP-Android-Launcher-<версия>.apk`, около 65 МБ. Его лаунчер сам скачает игру, это около 2,8 ГБ, а после обрыва продолжит с того же места. Нужно около 3,5 ГБ свободного места.',
-            en: 'There is a small APK too, `SA-COOP-Android-Launcher-<version>.apk`, about 65 MB. Its launcher downloads the game by itself, about 2.8 GB, and goes on from the same place after a break. About 3.5 GB of free space is needed.',
+            ru: 'Можно и без скачивания игры в лаунчере. Возьмите архив для ручной установки `SA-COOP-Android-<версия>.zip`, около 2 ГБ, и распакуйте его ZArchiver: внутри APK со всей игрой. Если распаковка остановилась с ошибкой, архив скачался не целиком: скачайте его заново, лучше без VPN и ускорителей загрузки.',
+            en: 'You can do without the launcher’s download too. Take the archive for manual installation, `SA-COOP-Android-<version>.zip`, about 2 GB, and unpack it with ZArchiver: inside is an APK with the whole game. If unpacking stops with an error, the archive did not download whole: download it again, best without a VPN or a download accelerator.',
           },
           {
             ru: 'Новый APK SA:COOP ставится поверх старого, и сохранения с настройками остаются.',
